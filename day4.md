@@ -13,3 +13,31 @@ A container is a lightweight, portable, and isolated environments. Unlike virtua
 
 HYPERVISOR
 A hypervisor (also called a virtual machine monitor or VMM) is a software layer that enables the creation and management of virtual machines (VMs) by allocating physical resource to each VM. 
+
+Day 4 After creating Swarm:
+
+docker network create --driver overlay vote 
+
+docker network ls
+
+docker node ls
+
+docker service create --network vote --name voteapp --replicas 6 -p 8080:80 docker/example-voting-app-vote
+
+
+docker service ls 
+
+docker service ps voteapp 
+
+
+
+docker run --name supergrok -d jpetazzo/supergrok 
+
+
+docker logs supergrok
+
+
+
+docker service create --name redis --network vote redis 
+
+docker service ls
